@@ -70,7 +70,7 @@ export function ProfilePicker() {
   return (
     <div className="gate">
       <div className="card glass stack reveal">
-        <div className="brandmark"><img src="./favicon.svg" width="44" height="44" alt="" /><h1>Daily Spend</h1></div>
+        <div className="brandmark"><img src="./favicon.svg" width="44" height="44" alt="" /><h1>Kharcha</h1></div>
         <p className="tagline">Know what you can safely spend today. Everything stays on this device. Each person gets their own private profile.</p>
         {profiles.length > 0 && (
           <div className="stack" role="list" aria-label="Profiles">

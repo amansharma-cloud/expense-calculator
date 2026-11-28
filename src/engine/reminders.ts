@@ -19,7 +19,7 @@ export const DEFAULT_REMINDER_PREFS: ReminderPrefs = { dayBefore: true, onDay: t
 export interface ReminderDay { date: ISODate; due: number; overdue: number }
 export interface ReminderItem { at: number; title: string; body: string }
 
-const TITLE = 'Daily Spend'
+const TITLE = 'Kharcha'
 export const REMINDER_HORIZON_DAYS = 45
 
 const dueOn = (day: number, date: ISODate) => {
@@ -95,11 +95,11 @@ export function buildReminders(
     const total = day.due + day.overdue
     if (prefs.dayBefore && day.due > 0) {
       const at = toMs(addDays(day.date, -1), prefs.hour)
-      if (at > now) out.push({ at, title: TITLE, body: `${bills(day.due)} due tomorrow. Open Daily Spend to see which.` })
+      if (at > now) out.push({ at, title: TITLE, body: `${bills(day.due)} due tomorrow. Open Kharcha to see which.` })
     }
     if (prefs.onDay && total > 0) {
       const at = toMs(day.date, prefs.hour)
-      if (at > now) out.push({ at, title: TITLE, body: day.overdue ? `${bills(total)} to pay today, ${day.overdue} overdue.` : `${bills(day.due)} due today. Open Daily Spend to see which.` })
+      if (at > now) out.push({ at, title: TITLE, body: day.overdue ? `${bills(total)} to pay today, ${day.overdue} overdue.` : `${bills(day.due)} due today. Open Kharcha to see which.` })
     }
   }
   return out.sort((a, b) => a.at - b.at)

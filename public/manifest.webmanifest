@@ -1,6 +1,6 @@
 {
-  "name": "Daily Spend",
-  "short_name": "Daily Spend",
+  "name": "Kharcha",
+  "short_name": "Kharcha",
   "description": "Private, offline-first salary, savings and daily spending tracker.",
   "start_url": "./",
   "scope": "./",

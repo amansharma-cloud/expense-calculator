@@ -43,8 +43,8 @@ describe('reminder times', () => {
   it('sends a generic line the day before and on the day, only for the future', () => {
     const r = buildReminders([{ date: '2026-11-23', due: 2, overdue: 0 }, { date: '2026-11-21', due: 1, overdue: 0 }], { dayBefore: true, onDay: true, hour: 9 }, now, toMs)
     expect(r.map((x) => [new Date(x.at).toISOString().slice(0, 13), x.body])).toEqual([
-      ['2026-11-22T09', '2 bills due tomorrow. Open Daily Spend to see which.'],
-      ['2026-11-23T09', '2 bills due today. Open Daily Spend to see which.'],
+      ['2026-11-22T09', '2 bills due tomorrow. Open Kharcha to see which.'],
+      ['2026-11-23T09', '2 bills due today. Open Kharcha to see which.'],
     ])
     expect(JSON.stringify(r)).not.toMatch(/Rent|Electricity|₹/) // names and amounts never appear
   })

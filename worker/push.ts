@@ -162,7 +162,7 @@ export async function handlePush(req: Request, user: string, store: SyncStore, e
   if (path === '/api/push/test' && method === 'POST') {
     const subs = await store.listPushSubs(user)
     if (!subs.length) return fail(409, 'this device is not subscribed yet')
-    await store.setLastPush(user, now, 'Daily Spend', 'Test reminder: notifications are working.')
+    await store.setLastPush(user, now, 'Kharcha', 'Test reminder: notifications are working.')
     let ok = 0
     for (const endpoint of subs) {
       if (await sendPush(endpoint, env, now, send)) ok++

@@ -29,8 +29,8 @@ self.addEventListener('fetch', (e) => {
 // (e.g. "2 bills due tomorrow") and show it; if that fails we still show a harmless generic one.
 self.addEventListener('push', (e) => {
   e.waitUntil((async () => {
-    let title = 'Daily Spend'
-    let body = 'You have bills coming up. Open Daily Spend to see them.'
+    let title = 'Kharcha'
+    let body = 'You have bills coming up. Open Kharcha to see them.'
     try {
       const res = await fetch('./api/push/last', { credentials: 'same-origin', redirect: 'manual' })
       if (res.ok) {

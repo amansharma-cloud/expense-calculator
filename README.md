@@ -1,4 +1,4 @@
-# Daily Spend (expense-calculator)
+# Kharcha (expense-calculator)
 
 A private, free, offline-capable web app that tells you **how much you can safely spend today** after your
 savings, investments and fixed bills are protected. It replaces a hand-maintained monthly Excel tracker.

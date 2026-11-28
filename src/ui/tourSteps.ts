@@ -12,7 +12,7 @@ export interface TourStep {
 }
 
 export const TOUR_STEPS: TourStep[] = [
-  { id: 'welcome', route: 'dashboard', title: 'Welcome to Daily Spend', body: 'It tells you how much you can safely spend today, after your bills, savings and investments are set aside. This short tour shows you around. It takes about a minute.' },
+  { id: 'welcome', route: 'dashboard', title: 'Welcome to Kharcha', body: 'It tells you how much you can safely spend today, after your bills, savings and investments are set aside. This short tour shows you around. It takes about a minute.' },
   { id: 'hero', route: 'dashboard', target: '[data-tour="hero"]', title: 'Your limit for today', body: 'This is the number to remember. Spend less than it and you stay on track; whatever you do not spend rolls into tomorrow.' },
   { id: 'quick', route: 'dashboard', target: '[data-tour="quick"]', title: 'Quick actions', body: 'Add an expense, tick off bills you have paid, import your old Excel tracker or take a backup, all one tap away.' },
   { id: 'balance', route: 'dashboard', target: '[data-tour="balance"]', title: 'Money in your account', body: 'What should be in your bank right now, and what will be left after everything planned. Compare it with your real balance to catch missing entries.' },

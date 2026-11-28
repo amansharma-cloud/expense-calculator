@@ -103,7 +103,7 @@ export function App() {
   return (
     <div className="app">
       <nav data-tour="nav" className="nav" aria-label="Main">
-        <div className="brand"><img src="./favicon.svg" alt="" />Daily Spend</div>
+        <div className="brand"><img src="./favicon.svg" alt="" />Kharcha</div>
         {ROUTES.map(([id, label, icon]) => (
           <a key={id} href={`#/${id}`} aria-current={route === id ? 'page' : undefined}><Icon name={icon} />{label}</a>
         ))}

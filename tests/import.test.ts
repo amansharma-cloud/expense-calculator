@@ -147,7 +147,7 @@ describe('backup & export', () => {
   })
   it('rejects malformed or foreign files', () => {
     expect(() => parseBackup('nope')).toThrow(/valid JSON/)
-    expect(() => parseBackup('{"app":"other"}')).toThrow(/not a Daily Spend/)
+    expect(() => parseBackup('{"app":"other"}')).toThrow(/not a Kharcha/)
     const bad = JSON.parse(makeBackup('Me', data))
     bad.data.transactions[0].amountPaise = 12.5
     expect(() => parseBackup(JSON.stringify(bad))).toThrow(/invalid amount/)

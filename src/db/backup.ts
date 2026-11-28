@@ -43,7 +43,7 @@ export function parseBackup(text: string): { profileName: string; data: ProfileD
     throw new Error('This is not a valid JSON file.')
   }
   const f = raw as Partial<BackupFile>
-  if (!f || f.app !== 'daily-spend') throw new Error('This file is not a Daily Spend backup.')
+  if (!f || f.app !== 'daily-spend') throw new Error('This file is not a Kharcha backup.')
   if (f.schema !== BACKUP_SCHEMA) throw new Error(`Unsupported backup version ${String(f.schema)}.`)
   const d = f.data
   if (!d || !Array.isArray(d.cycles) || !Array.isArray(d.transactions) || !Array.isArray(d.planned)) throw new Error('Backup data is incomplete.')
