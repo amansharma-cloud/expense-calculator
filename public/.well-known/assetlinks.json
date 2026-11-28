@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.amansharma.kharcha",
+      "sha256_cert_fingerprints": [
+        "0D:D1:C4:32:E7:13:D7:3B:00:7D:AC:EB:6D:93:B7:2D:CA:E5:F2:93:77:35:53:CB:F9:79:7D:4B:43:D2:32:A1"
+      ]
+    }
+  }
+]
