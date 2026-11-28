@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { balanceSeries, balanceSummary } from '../../engine/budget'
+import { balanceSeries, balanceSummary, staleCarry } from '../../engine/budget'
 import { getCurrency } from '../../engine/currency'
 import { formatMoney } from '../../engine/money'
 import { useStore } from '../../state/store'
@@ -8,15 +8,20 @@ import { MoneyInput } from './AllocationEditor'
 import { Sparkline } from './Sparkline'
 import { Alert, useToast } from './common'
 
+const readKept = (key: string) => {
+  try { return localStorage.getItem(key) ?? '' } catch { return '' }
+}
+
 /**
  * "How much is left": carry-over + this cycle's money − what is spent or still to pay (the Excel tracker's Balance),
  * plus a check against the real bank balance.
  */
 export function BalanceCard() {
-  const { cycle, data, today, addTx } = useStore()
+  const { cycle, data, today, addTx, updateCycle } = useStore()
   const toast = useToast()
   const [bank, setBank] = useState(0)
   const [checked, setChecked] = useState(false)
+  const [kept, setKept] = useState('')
   if (!cycle) return null
   const b = balanceSummary(cycle, data.transactions, data.planned)
   const series = balanceSeries(cycle, data.transactions, today).map((p) => p.paise)
@@ -25,6 +30,21 @@ export function BalanceCard() {
   const nowShown = useCountUp(b.inAccountNowPaise, 1100)
   const afterShown = useCountUp(b.afterPlanPaise, 1100)
   const diff = bank - b.inAccountNowPaise
+  // The user may keep a figure they set from the bank; ask again only if the previous cycle changes again.
+  const stale = staleCarry(data.cycles, cycle, data.transactions)
+  const keepKey = `carry-kept:${cycle.start}`
+  const keptValue = kept || readKept(keepKey)
+  const showStale = stale && keptValue !== String(stale.carryPaise)
+  const keep = () => {
+    if (!stale) return
+    try { localStorage.setItem(keepKey, String(stale.carryPaise)) } catch { /* private mode */ }
+    setKept(String(stale.carryPaise))
+  }
+  const useStale = async () => {
+    if (!stale) return
+    await updateCycle({ ...cycle, openingCarryPaise: stale.carryPaise, releasedCarryPaise: Math.min(cycle.releasedCarryPaise, Math.max(0, stale.carryPaise)) })
+    toast('Carry-over updated')
+  }
   const neg = (n: number) => (n < 0 ? { color: 'var(--bad)' } : undefined)
 
   const record = async () => {
@@ -57,6 +77,15 @@ export function BalanceCard() {
         </div>
         <span className={`chip ${change < 0 ? 'warn' : 'good'}`} title="Change since the cycle started">{change < 0 ? '▼' : '▲'} {formatMoney(Math.abs(change))} this cycle</span>
       </div>
+      {showStale && (
+        <Alert kind="warn">
+          Last cycle now closes with <b className="num">{formatMoney(stale.carryPaise, { decimals: true })}</b>, but this cycle opened with <b className="num">{formatMoney(cycle.openingCarryPaise, { decimals: true })}</b>. Its entries changed after this cycle started, or you typed a different figure.
+          <div className="row" style={{ marginTop: 8 }}>
+            <button className="btn sm primary" onClick={useStale}>Use {formatMoney(stale.carryPaise, { decimals: true })}</button>
+            <button className="btn sm" onClick={keep}>Keep mine</button>
+          </div>
+        </Alert>
+      )}
       <Sparkline values={series} label="Account balance over this cycle" />
       <div className="balance-after">
         <div>

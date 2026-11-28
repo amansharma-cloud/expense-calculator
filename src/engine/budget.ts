@@ -62,6 +62,17 @@ export function carryForward(cycle: Cycle, allTxs: Transaction[]): Paise {
   return closingBalance(cycle, allTxs) + sum(cycle.allocations.filter(isSavingsBuffer).map((a) => a.amountPaise))
 }
 
+/**
+ * A cycle's opening carry-over is saved when the cycle starts. If the previous cycle is edited afterwards (a late or
+ * corrected entry), the two drift apart; this reports what the previous cycle closes with now, or null if they agree.
+ */
+export function staleCarry(cycles: Cycle[], cycle: Cycle, allTxs: Transaction[]): { prev: Cycle; carryPaise: Paise } | null {
+  const prev = cycles.find((c) => c.end === cycle.start)
+  if (!prev) return null
+  const carryPaise = carryForward(prev, allTxs)
+  return carryPaise === cycle.openingCarryPaise ? null : { prev, carryPaise }
+}
+
 export interface BalanceSummary {
   openingCarryPaise: Paise
   /** Salary + other credits + one-off income this cycle */

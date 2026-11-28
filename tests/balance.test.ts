@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { balanceSummary, closingBalance } from '../src/engine/budget'
+import { balanceSummary, closingBalance, staleCarry } from '../src/engine/budget'
 import type { Cycle, PlannedItem, Transaction } from '../src/engine/types'
 
 const R = (n: number) => Math.round(n * 100)
@@ -72,5 +72,21 @@ describe('carryForward (Savings buffer)', () => {
     expect(carryForward(cy, [])).toBe(130000_00)
     const noBuffer = { ...cy, allocations: [cy.allocations[1]] }
     expect(carryForward(noBuffer, [])).toBe(closingBalance(noBuffer, []))
+  })
+})
+
+describe('carry-over stays in step with the previous cycle', () => {
+  const next = (carry: number): Cycle => ({ ...cycle, start: '2026-11-25', end: '2026-12-25', openingCarryPaise: carry, allocations: [] })
+  it('is silent when the two agree', () => {
+    const n = next(closingBalance(cycle, []))
+    expect(staleCarry([cycle, n], n, [])).toBeNull()
+  })
+  it('reports the new figure after a late entry in the previous cycle', () => {
+    const n = next(closingBalance(cycle, []))
+    const late = tx('late', 500, { date: '2026-11-24' })
+    expect(staleCarry([cycle, n], n, [late])?.carryPaise).toBe(n.openingCarryPaise - R(500))
+  })
+  it('has nothing to compare for the first cycle', () => {
+    expect(staleCarry([cycle], cycle, [])).toBeNull()
   })
 })
