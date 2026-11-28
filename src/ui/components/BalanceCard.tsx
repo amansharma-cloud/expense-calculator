@@ -25,7 +25,8 @@ export function BalanceCard() {
   if (!cycle) return null
   const b = balanceSummary(cycle, data.transactions, data.planned)
   const series = balanceSeries(cycle, data.transactions, today).map((p) => p.paise)
-  const startBal = series[0] ?? b.inAccountNowPaise
+  // measured from before the first day’s spending, so payday-morning entries count too
+  const startBal = cycle.openingCarryPaise + cycle.takeHomePaise + cycle.extraCreditsPaise
   const change = b.inAccountNowPaise - startBal
   const nowShown = useCountUp(b.inAccountNowPaise, 1100)
   const afterShown = useCountUp(b.afterPlanPaise, 1100)
